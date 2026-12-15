@@ -34,8 +34,8 @@ npm run typecheck
 
 ## What it checks
 
-- **HTML size:** measures decoded HTML bytes and flags pages over 100 KiB by default. This is not the page\x27s total transfer size.
-- **Image alternatives:** reports `<img>` elements without an `alt` attribute. `alt=""` is valid for decorative images.
+- **HTML size:** measures decoded HTML bytes and flags pages over 100 KiB by default. This is not a measurement of total page transfer.
+- **Image alternatives:** reports image elements without an `alt` attribute. An empty alt value is valid for decorative images.
 - **Image sizes:** checks up to 20 unique HTTP(S) URLs found in image `src` attributes. It uses response size headers where available; values over 200 KiB are flagged, and unknown sizes stay unknown.
 - **Links:** checks up to 25 unique HTTP(S) links and reports failed requests and HTTP errors. Some sites block automated checks.
 
@@ -44,15 +44,15 @@ For size checks, the tool tries `HEAD` first and falls back to a range request w
 ## CLI options
 
 ```sh
-npm run check -- [options] <http(s)://url>
+npm run check -- [options] URL
 ```
 
 | Option | What it does |
 | --- | --- |
 | `-h`, `--help` | Show help. |
 | `--json` | Print the measured report as JSON. |
-| `--html-threshold-bytes <n>` | Set the HTML warning threshold (default `102400`). |
-| `--image-threshold-bytes <n>` | Set the image warning threshold (default `204800`). |
+| `--html-threshold-bytes N_BYTES` | Set the HTML warning threshold (default `102400`). |
+| `--image-threshold-bytes N_BYTES` | Set the image warning threshold (default `204800`). |
 | `--fail-on-issues` | Exit with code `2` if the report contains issues. |
 
 Thresholds must be non-negative integer byte counts. Exit code `0` means the check completed, `1` means invalid input or a check failure, and `2` means issues were found with `--fail-on-issues` enabled.
